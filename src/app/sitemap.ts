@@ -17,6 +17,7 @@ const PATHS = [
   "/case-motorbike-parts",
   "/work/velani-house",
   "/work/mistfold-estate-bungalow",
+  "/work/nilolu-skincare",
   "/free-audit",
   "/villa-check",
   "/growth-audit",

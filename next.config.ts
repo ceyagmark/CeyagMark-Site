@@ -69,6 +69,11 @@ const nextConfig: NextConfig = {
         source: "/work/kora-linen/fonts/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      // Nilolu skincare concept: images, film, fonts and the 3D library never change in place.
+      {
+        source: "/work/nilolu-skincare/:dir(img|film|fonts|vendor)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, immutable" }],
+      },
       // Concept demo: keep it out of search (the page also carries a noindex meta).
       {
         source: "/work/kora-linen",
@@ -84,6 +89,7 @@ const nextConfig: NextConfig = {
       { source: "/work/velani-house", destination: "/work/velani-house/index.html" },
       { source: "/work/mistfold-estate-bungalow", destination: "/work/mistfold-estate-bungalow/index.html" },
       { source: "/work/kora-linen", destination: "/work/kora-linen/index.html" },
+      { source: "/work/nilolu-skincare", destination: "/work/nilolu-skincare/index.html" },
     ];
   },
   // Ported verbatim from the live .htaccess (SLICE-0-CONTRACTS.md "Redirects to

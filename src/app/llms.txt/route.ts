@@ -47,6 +47,7 @@ All scoped and priced on Services (https://ceyagmark.com/services), each linked 
 - HNC Associates (accounting, Sri Lanka): $400 in ad spend turned into LKR 9M in revenue, FY 2024-25.
 - Velani House villa website (https://ceyagmark.com/work/velani-house): concept build for a fictional Tangalle villa. Scroll-driven AI drone film, book-direct perks panel, WhatsApp enquiry. Not a client result.
 - Mistfold Estate Bungalow hotel website (https://ceyagmark.com/work/mistfold-estate-bungalow): concept build for a fictional tea-estate hotel in the Sri Lankan hill country. One scrolled day from 5:40 am to 9 pm, rooms picked by window, reservation card sent on WhatsApp in two taps. Not a client result.
+- Nilolu skincare website (https://ceyagmark.com/work/nilolu-skincare): concept build for a fictional Sri Lankan botanical skincare brand. Live 3D serum bottle that bends light, scroll-through ingredient film, routine builder that sends the order on WhatsApp in two taps. Not a client result.
 
 Full list at https://ceyagmark.com/portfolio.
 

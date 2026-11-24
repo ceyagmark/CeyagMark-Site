@@ -154,6 +154,26 @@ export const CASES: CaseCardData[] = [
     liveUrl: "https://ceyagmark.com/work/mistfold-estate-bungalow",
   },
   {
+    slug: "case-nilolu-skincare",
+    kind: "build",
+    concept: true,
+    client: "Nilolu (concept)",
+    industry: "Skincare website design · fictional botanical skincare brand, Sri Lanka",
+    headline: "A skincare website where light bends through a 3D serum bottle and the routine orders itself on WhatsApp",
+    metrics: [
+      { k: "Answers from first question to a WhatsApp order with the full routine and total", v: "3", neutral: true },
+      { k: "Ingredients on the scroll, each with its local name and the products it goes into", v: "4", neutral: true },
+    ],
+    basisLabel: "What we built.",
+    basis:
+      "A concept build, not a client result. Nilolu is fictional: the bottle is a 3D render made in code, the ingredient film and product photos were generated with AI, and products, prices and reviews are samples.",
+    connect:
+      "Most small skincare sites are a grid of bottles and a cart. This one sells a routine. The hero is a real glass dropper drawn in the browser: light bends through the serum and splits into colour, and the visitor steers it. One golden drop opens into the four ingredients. Three answers build a morning and night shelf, count each bottle once, and send the order on WhatsApp. The copy says how each product feels and smells, and promises no results.",
+    tags: ["Web Build", "CRO"],
+    cardTags: ["Skincare website", "3D product hero", "Scroll-driven film", "Routine builder", "WhatsApp order"],
+    liveUrl: "https://ceyagmark.com/work/nilolu-skincare",
+  },
+  {
     slug: "case-agrilhotech",
     kind: "outcome",
     client: "AgrilHoTech",
