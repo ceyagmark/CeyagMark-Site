@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uppu Kadal | Jaffna seafood house, Colombo (concept)</title>
+<meta name="description" content="Concept site for Uppu Kadal, a fictional Jaffna-style seafood house in Colombo. Jaffna crab curry in a clay pot.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" as="image" href="/work/uppu-kadal/assets/layers/bg-served-916.webp" media="(orientation: portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="/work/uppu-kadal/assets/layers/bg-served-169.webp" media="(orientation: landscape)" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23e8a317%27/%3E%3Ccircle cx=%2716%27 cy=%2717%27 r=%278%27 fill=%27%235b2e1e%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/work/uppu-kadal/css/fonts.css">
+<link rel="stylesheet" href="/work/uppu-kadal/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Uppu Kadal (fictional concept)","servesCuisine":["Sri Lankan","Jaffna","Seafood"],"priceRange":"LKR 1,200 to LKR 4,500","address":{"@type":"PostalAddress","streetAddress":"12 Sample Lane (fictional)","addressLocality":"Colombo","addressCountry":"LK"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"18:00","closes":"23:00"}],"description":"Fictional restaurant used as a design concept by CeyagMark."}
+</script>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+<div class="banner" role="note">Concept by CeyagMark. Uppu Kadal is a fictional restaurant; address, prices and reviews are samples.</div>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Uppu Kadal home">Uppu Kadal</a>
+  <nav aria-label="Main">
+    <a href="#menu">Menu</a>
+    <a href="#visit">Visit</a>
+    <a class="btn btn-small" href="#reserve">Reserve</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="film" id="film" aria-label="Jaffna crab curry, a scroll story">
+    <div class="film-pin">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="world" id="world">
+          <img class="bg" id="bgEmpty" data-land="/work/uppu-kadal/assets/layers/bg-empty-169.webp" data-port="/work/uppu-kadal/assets/layers/bg-empty-916.webp" alt="" width="1344" height="756" decoding="async">
+          <div id="ings"></div>
+        </div>
+        <picture>
+          <source media="(orientation: portrait)" srcset="/work/uppu-kadal/assets/layers/bg-served-916.webp">
+          <img class="bg" id="bgServed" src="/work/uppu-kadal/assets/layers/bg-served-169.webp" alt="" width="1344" height="756" fetchpriority="high" decoding="async">
+        </picture>
+        <canvas class="steam" id="steam"></canvas>
+        <svg class="leaders" id="leaders" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        <ul class="labels" id="labels"></ul>
+      </div>
+      <div class="film-shade" aria-hidden="true"></div>
+
+      <div class="act act1" id="act1">
+        <p class="eyebrow">Jaffna seafood house, Colombo</p>
+        <h1>The crab curry that<br>takes all afternoon.</h1>
+        <p class="lede">Lagoon crab, roasted curry powder, red chilli and tamarind. One clay pot.</p>
+        <p class="hint" aria-hidden="true">Scroll to open the pot</p>
+      </div>
+
+      <div class="act act2" id="act2">
+        <h2 class="act2-title">Everything that goes in</h2>
+      </div>
+
+      <div class="act act3" id="act3">
+        <h2>Your table is waiting</h2>
+        <p class="lede">Open from 6 pm. Crab sells out, so book ahead.</p>
+        <a class="btn" href="#reserve">Reserve a table</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menuTitle">
+    <div class="wrap">
+      <h2 id="menuTitle">Menu by heat</h2>
+      <p class="sub">Slide to choose how hot you want it. We show everything at or below that heat.</p>
+      <div class="heat">
+        <label for="heat">Heat <output id="heatOut" for="heat">3 of 5</output></label>
+        <input id="heat" type="range" min="1" max="5" step="1" value="3" aria-describedby="heatNote">
+        <p id="heatNote" class="heat-note"></p>
+      </div>
+      <ul class="dishes" id="dishes"></ul>
+      <p class="fine">Prices in Sri Lankan rupees, sample prices for the concept. Crab and prawns sold by weight.</p>
+    </div>
+  </section>
+
+  <section class="book" id="reserve" aria-labelledby="bookTitle">
+    <div class="wrap book-grid">
+      <div>
+        <h2 id="bookTitle">Book a table</h2>
+        <p class="sub">Tomorrow, 7:30 pm, two people are filled in. Send as is, or change one line at a time. We reply on WhatsApp to confirm.</p>
+        <p class="open" id="openNow" role="status"></p>
+      </div>
+      <form class="card" id="bookForm" novalidate>
+        <p class="step-count" id="stepCount" aria-live="polite"></p>
+        <div class="step" data-step="0">
+          <label for="bDate">Which day?</label>
+          <input id="bDate" type="date" required>
+        </div>
+        <div class="step" data-step="1" hidden>
+          <label for="bTime">What time?</label>
+          <select id="bTime">
+            <option>6:00 pm</option><option>6:30 pm</option><option>7:00 pm</option><option selected>7:30 pm</option>
+            <option>8:00 pm</option><option>8:30 pm</option><option>9:00 pm</option><option>9:30 pm</option>
+          </select>
+        </div>
+        <div class="step" data-step="2" hidden>
+          <label for="bPeople">How many people?</label>
+          <input id="bPeople" type="number" min="1" max="12" value="2" inputmode="numeric">
+        </div>
+        <div class="step" data-step="3" hidden>
+          <label for="bNote">Anything we should know? <span class="opt">(optional)</span></label>
+          <input id="bNote" type="text" maxlength="120" placeholder="Birthday, no chilli, high chair">
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="bBack" hidden>Back</button>
+          <button type="button" class="btn" id="bNext">Next</button>
+          <a class="btn btn-wa" id="bSend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+        </div>
+        <p class="fine">Sample WhatsApp number, nothing is sent from this demo page until you tap the button.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visitTitle">
+    <div class="wrap visit-grid">
+      <div>
+        <h2 id="visitTitle">Visit</h2>
+        <p>12 Sample Lane, Colombo 03<br><span class="fine">Fictional address.</span></p>
+        <p>Every day, 6 pm to 11 pm.<br>Kitchen takes last orders at 10:30 pm.</p>
+      </div>
+      <figure class="map" aria-label="Hand-drawn map card: Uppu Kadal between Sample Lane and the sea road">
+        <svg viewBox="0 0 360 220" role="img" aria-labelledby="mapT">
+          <title id="mapT">Drawn map: Uppu Kadal on Sample Lane, one block from the sea road, with a tuk-tuk stand and parking</title>
+          <rect width="360" height="220" rx="14" fill="#fff6e2"/>
+          <path d="M0 150 C80 135 150 175 240 150 S330 130 360 140 V220 H0Z" fill="#cfe7e4"/>
+          <text x="262" y="200" class="mt">Sea road</text>
+          <path d="M30 40 H330" stroke="#e8a317" stroke-width="16" stroke-linecap="round"/>
+          <text x="40" y="32" class="mt">Sample Lane</text>
+          <path d="M210 40 V140" stroke="#e8a317" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="210" cy="78" r="12" fill="#c8281e"/>
+          <text x="228" y="76" class="mt b">Uppu Kadal</text>
+          <rect x="70" y="70" width="52" height="30" rx="5" fill="#d9c9a3"/>
+          <text x="76" y="89" class="mt s">Parking</text>
+          <rect x="250" y="100" width="62" height="26" rx="5" fill="#d9c9a3"/>
+          <text x="256" y="117" class="mt s">Tuk-tuk stand</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Concept by CeyagMark. Fictional brand for portfolio use. Sample reviews and prices only.</p>
+</footer>
+
+<a class="sticky-reserve btn" href="#reserve" id="stickyReserve">Reserve</a>
+
+<script defer src="/work/uppu-kadal/vendor/gsap.min.js"></script>
+<script defer src="/work/uppu-kadal/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/work/uppu-kadal/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-LK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelumpath Residences, lakeside apartments in Colombo (concept)</title>
+<meta name="description" content="Concept site for a fictional 32-floor lakeside tower in Colombo: fly in, pick a floor, explore a unit and work out a sample monthly payment.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3eee6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='10' y='2' width='12' height='28' rx='4' fill='%232c5561'/%3E%3Crect x='10' y='17' width='12' height='2' fill='%238a5733'/%3E%3C/svg%3E">
+<link rel="preload" href="/work/nelumpath-residences/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/work/nelumpath-residences/fonts/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/work/nelumpath-residences/img/flight-1-169.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" href="/work/nelumpath-residences/img/flight-1-916.webp" as="image" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="stylesheet" href="/work/nelumpath-residences/styles.css">
+</head>
+<body>
+<a class="skip" href="#explore">Skip to the unit explorer</a>
+<div class="concept" role="note">Concept by CeyagMark. Fictional project, sample data only.</div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Nelumpath Residences, back to top"><span class="brand-mark" aria-hidden="true"></span>Nelumpath</a>
+  <nav aria-label="Sections">
+    <a href="#explore">Units</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#garden">Sky garden</a>
+  </nav>
+  <a class="btn btn-solid" href="#book" data-book>Book a viewing</a>
+</header>
+
+<main id="top">
+  <!-- 1. Arrival flight -->
+  <section class="flight" id="flight" aria-label="Arrival: from the lake to a floor-20 balcony">
+    <div class="flight-stage">
+      <div class="flight-frames" id="flightFrames">
+        <picture class="frame on" data-i="0">
+          <source media="(max-aspect-ratio: 1/1)" srcset="/work/nelumpath-residences/img/flight-1-916.webp">
+          <img src="/work/nelumpath-residences/img/flight-1-169.webp" alt="Dawn over a calm lake in Colombo, a slim glass and teak tower rising on the far shore." width="1600" height="893" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="flight-shade" aria-hidden="true"></div>
+      <div class="flight-copy">
+        <p class="eyebrow">Lakeside, Colombo · 32 floors</p>
+        <h1>Wake up level with the water birds.</h1>
+        <p class="lede">Two and three bedroom homes above the lake, with a garden in the sky on floor 20. Scroll to fly in.</p>
+      </div>
+      <ol class="cards" aria-label="On the way up">
+        <li class="card" data-at="0.18"><span class="card-k">Location</span><span class="card-v">On the lake edge, 10 minutes to Fort</span></li>
+        <li class="card" data-at="0.42"><span class="card-k">Height</span><span class="card-v">32 floors, 2 homes a floor</span></li>
+        <li class="card" data-at="0.66"><span class="card-k">Sky garden</span><span class="card-v">Floor 20, open to every resident</span></li>
+        <li class="card" data-at="0.88"><span class="card-k">Handover</span><span class="card-v">Q4 2028 <small>(sample)</small></span></li>
+      </ol>
+      <div class="flight-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- 2. Unit explorer -->
+  <section class="explore" id="explore" aria-labelledby="explore-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Unit explorer</p>
+        <h2 id="explore-h">Pick a floor. Walk the plan.</h2>
+        <p>Colours show sample availability. Choose a floor, then a home, and turn the plan flat to see each room.</p>
+      </header>
+      <div class="explore-grid">
+        <div class="tower-col">
+          <svg class="tower" id="tower" viewBox="0 0 160 520" role="group" aria-label="Tower elevation, 32 floors"></svg>
+          <div class="floor-step" role="group" aria-label="Change floor">
+            <button type="button" class="chip" id="floorDown" aria-label="One floor down">&#8595;</button>
+            <output id="floorNow" aria-live="polite">Floor 14</output>
+            <button type="button" class="chip" id="floorUp" aria-label="One floor up">&#8593;</button>
+          </div>
+          <ul class="legend" aria-label="Legend">
+            <li><i class="sw available"></i>Available</li>
+            <li><i class="sw reserved"></i>Reserved</li>
+            <li><i class="sw sold"></i>Sold</li>
+            <li><i class="sw garden"></i>Sky garden</li>
+          </ul>
+        </div>
+
+        <div class="stage">
+        <div class="plan-col">
+          <div class="unit-tabs" role="radiogroup" aria-label="Home on this floor" id="unitTabs"></div>
+          <figure class="plan" id="plan">
+            <div class="plan-media">
+              <img class="plan-iso" id="planIso" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <img class="plan-top" id="planTop" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <svg class="rooms-svg" id="roomsSvg" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-label="Rooms"></svg>
+              <p class="room-tip" id="roomTip" role="status" aria-live="polite"></p>
+            </div>
+            <figcaption>
+              <div class="view-toggle" role="group" aria-label="Plan view">
+                <button type="button" class="chip" id="viewIso" aria-pressed="true">3D view</button>
+                <button type="button" class="chip" id="viewTop" aria-pressed="false">Flat plan</button>
+              </div>
+              <label class="turn"><span>Turn</span><input type="range" id="turn" min="0" max="100" value="0" aria-label="Turn the plan from 3D to flat"></label>
+            </figcaption>
+          </figure>
+        </div>
+
+        <aside class="panel" id="panel" aria-labelledby="unitTitle">
+          <p class="eyebrow" id="unitFloor">Floor</p>
+          <h3 id="unitTitle">Home</h3>
+          <p class="price" id="unitPrice"></p>
+          <dl class="facts" id="unitFacts"></dl>
+          <form class="calc" id="calc" novalidate aria-labelledby="calc-h">
+            <h4 id="calc-h">Loan calculator</h4>
+            <div class="field"><label for="cDeposit">Deposit (%)</label><input id="cDeposit" name="deposit" type="number" inputmode="decimal" min="0" max="90" step="1" value="30" aria-describedby="cDepositOut"><output id="cDepositOut" for="cDeposit"></output></div>
+            <div class="field"><label for="cYears">Years</label><input id="cYears" name="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="20"></div>
+            <div class="field"><label for="cRate">Interest rate (% a year)</label><input id="cRate" name="rate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="11.5"></div>
+            <p class="calc-out" aria-live="polite"><span>Per month</span><output id="cMonthly" for="cDeposit cYears cRate"></output></p>
+            <p class="calc-err" id="calcErr" role="alert"></p>
+            <p class="fine">Illustration, not an offer. Your bank sets the real rate and terms.</p>
+          </form>
+          <a class="btn btn-solid wide" href="#book" data-book>Book a viewing of this home</a>
+        </aside>
+        </div>
+      </div>
+      <div class="similar">
+        <h3>Similar homes</h3>
+        <ul id="similar"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Bare or furnished -->
+  <section class="rooms" id="rooms" aria-labelledby="rooms-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Living room, Type A</p>
+        <h2 id="rooms-h">Bare shell, or ready to live in.</h2>
+        <p>Brush across the room to furnish it. On a phone, drag a finger. You can also use the switch or the slider.</p>
+      </header>
+      <div class="reveal" id="reveal">
+        <img class="reveal-base" id="revealBase" src="/work/nelumpath-residences/img/living-bare.webp" alt="The living room as a bare shell: teak floor, pale plaster walls, floor-to-ceiling windows on the lake." width="1600" height="900" loading="lazy" decoding="async">
+        <canvas class="reveal-canvas" id="revealCanvas" aria-hidden="true"></canvas>
+        <span class="reveal-hint" aria-hidden="true">Brush to furnish</span>
+      </div>
+      <div class="reveal-controls">
+        <button type="button" class="chip" id="revealToggle" aria-pressed="false">Show furnished</button>
+        <label class="turn"><span>Furnish</span><input type="range" id="revealRange" min="0" max="100" value="0" aria-label="How much of the room is furnished"></label>
+        <button type="button" class="chip ghost" id="revealReset">Reset</button>
+      </div>
+      <ul class="room-strip">
+        <li><img src="/work/nelumpath-residences/img/master.webp" alt="Main bedroom with a teak bed, linen and a lake window." width="800" height="600" loading="lazy" decoding="async"><span>Main bedroom</span></li>
+        <li><img src="/work/nelumpath-residences/img/kitchen.webp" alt="Open kitchen in pale stone and teak with a breakfast counter." width="800" height="600" loading="lazy" decoding="async"><span>Kitchen</span></li>
+        <li id="garden"><img src="/work/nelumpath-residences/img/garden.webp" alt="Floor-20 sky garden with frangipani trees, timber decks and the lake beyond." width="800" height="600" loading="lazy" decoding="async"><span>Sky garden, floor 20</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Book -->
+  <section class="book" id="book" aria-labelledby="book-h">
+    <div class="wrap book-grid">
+      <div>
+        <p class="eyebrow">Viewing</p>
+        <h2 id="book-h">Come and stand on the balcony.</h2>
+        <p>Pick a time. We send your request on WhatsApp with the home you chose, and confirm within a working day (sample).</p>
+      </div>
+      <form class="book-form" id="bookForm">
+        <div class="field"><label for="bUnit">Home</label><select id="bUnit" name="unit"></select></div>
+        <div class="field"><label for="bDay">Preferred day</label><input id="bDay" name="day" type="date" required></div>
+        <fieldset class="field"><legend>Preferred time</legend>
+          <div class="seg">
+            <label><input type="radio" name="time" value="Morning" checked> Morning</label>
+            <label><input type="radio" name="time" value="Afternoon"> Afternoon</label>
+            <label><input type="radio" name="time" value="Evening"> Evening</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="bName">Your name</label><input id="bName" name="name" autocomplete="name" required></div>
+        <p class="calc-err" id="bookErr" role="alert"></p>
+        <button class="btn btn-solid wide" type="submit">Send on WhatsApp</button>
+        <p class="fine">Demo: the WhatsApp number is a placeholder.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Nelumpath Residences</strong> by Seyanna Developers. Both names are invented for this concept.</p>
+    <p class="fine">All prices, sizes, dates, availability and charges on this page are samples, not an offer. Images are AI-made concept renders.</p>
+    <p class="fine">Concept by CeyagMark.</p>
+  </div>
+</footer>
+
+<a class="dock" href="#book" data-book>Book a viewing</a>
+
+<script src="/work/nelumpath-residences/data.js"></script>
+<script src="/work/nelumpath-residences/app.js"></script>
+</body>
+</html>

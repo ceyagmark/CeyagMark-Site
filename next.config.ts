@@ -74,9 +74,18 @@ const nextConfig: NextConfig = {
         source: "/work/nilolu-skincare/:dir(img|film|fonts|vendor)/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, immutable" }],
       },
-      // Concept demo: keep it out of search (the page also carries a noindex meta).
+      // Uppu Kadal restaurant + Nelumpath real estate concepts: media, fonts and GSAP never change in place.
       {
-        source: "/work/kora-linen",
+        source: "/work/uppu-kadal/:dir(assets|fonts|vendor)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, immutable" }],
+      },
+      {
+        source: "/work/nelumpath-residences/:dir(img|fonts)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, immutable" }],
+      },
+      // Concept demos: keep them out of search (the pages also carry a noindex meta).
+      {
+        source: "/work/:slug(kora-linen|uppu-kadal|nelumpath-residences)",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
@@ -90,6 +99,8 @@ const nextConfig: NextConfig = {
       { source: "/work/mistfold-estate-bungalow", destination: "/work/mistfold-estate-bungalow/index.html" },
       { source: "/work/kora-linen", destination: "/work/kora-linen/index.html" },
       { source: "/work/nilolu-skincare", destination: "/work/nilolu-skincare/index.html" },
+      { source: "/work/uppu-kadal", destination: "/work/uppu-kadal/index.html" },
+      { source: "/work/nelumpath-residences", destination: "/work/nelumpath-residences/index.html" },
     ];
   },
   // Ported verbatim from the live .htaccess (SLICE-0-CONTRACTS.md "Redirects to
