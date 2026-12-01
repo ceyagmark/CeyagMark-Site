@@ -2,15 +2,15 @@
 export const WHATSAPP = '94770000000'; // demo number
 
 export const PRODUCTS = {
-  cleanser: { id: 'cleanser', name: 'Rice Water Gel Cleanser', size: '120 ml', price: 3250, img: '/work/nilolu-skincare/img/p-cleanser.webp',
+  cleanser: { id: 'cleanser', name: 'Rice Water Gel Cleanser', size: '120 ml', price: 3250, img: '/work/nilolu-skincare/img/p-cleanser-labelled.webp',
     texture: 'Clear gel that turns to a soft milk with water', scent: 'Faint rice and green tea', how: 'Massage on damp skin for 30 seconds, rinse.' },
-  serum: { id: 'serum', name: 'Blue Lily Drop Serum', size: '30 ml', price: 6450, img: '/work/nilolu-skincare/img/p-serum.webp',
+  serum: { id: 'serum', name: 'Blue Lily Drop Serum', size: '30 ml', price: 6450, img: '/work/nilolu-skincare/img/p-serum-labelled.webp',
     texture: 'Light golden oil-serum, sinks in quickly', scent: 'Water lily and a little cinnamon leaf', how: 'Three drops, pressed in with warm palms.' },
-  gel: { id: 'gel', name: 'Gotu Kola Water Gel', size: '50 ml', price: 4900, img: '/work/nilolu-skincare/img/p-gel.webp',
+  gel: { id: 'gel', name: 'Gotu Kola Water Gel', size: '50 ml', price: 4900, img: '/work/nilolu-skincare/img/p-gel-labelled.webp',
     texture: 'Cool, bouncy water gel', scent: 'Fresh green leaf', how: 'A pea-sized amount, spread thin.' },
-  cream: { id: 'cream', name: 'Gotu Kola Cloud Cream', size: '50 ml', price: 5200, img: '/work/nilolu-skincare/img/p-cream.webp',
+  cream: { id: 'cream', name: 'Gotu Kola Cloud Cream', size: '50 ml', price: 5200, img: '/work/nilolu-skincare/img/p-cream-labelled.webp',
     texture: 'Whipped cream that melts to a soft finish', scent: 'Green leaf and rice', how: 'A pea-sized amount, the last step at night.' },
-  sun: { id: 'sun', name: 'Turmeric Daylight Fluid', size: '50 ml', price: 4200, img: '/work/nilolu-skincare/img/p-sun.webp',
+  sun: { id: 'sun', name: 'Turmeric Daylight Fluid', size: '50 ml', price: 4200, img: '/work/nilolu-skincare/img/p-sun-labelled.webp',
     texture: 'Thin milky fluid, no white cast', scent: 'Unscented', how: 'The last step every morning, two finger lengths.' },
 };
 
