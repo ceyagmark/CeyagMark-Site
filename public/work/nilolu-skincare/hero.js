@@ -197,6 +197,27 @@ export function startHero(opts) {
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.02, 12, 64), gold); ring.rotation.x = Math.PI / 2; ring.position.y = 1.05; group.add(ring);
   const bp = []; for (let i = 0; i <= 24; i++) { const t = i / 24; const y = 1.35 + t * 0.62; const r = t < 0.75 ? 0.19 - 0.025 * Math.sin(t * Math.PI * 1.3) : 0.19 * Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.75) / 0.25, 2))); bp.push(new THREE.Vector2(Math.max(r, 0.0001), y)); }
   const bulb = new THREE.Mesh(new THREE.LatheGeometry(bp, 64), rubber); group.add(bulb);
+  // brand print on the glass: white serif NILOLU, product name and size, same as the labelled product shot.
+  // It sits on the serum part of the body (below the fill line) so the white reads, and faces the camera
+  // (the bottle only sways a little, it no longer turns all the way round).
+  const LBL_W = 1100, LBL_H = 970, LBL_ARC = 1.7;
+  const lblCanvas = document.createElement('canvas'); lblCanvas.width = LBL_W; lblCanvas.height = LBL_H; const lctx = lblCanvas.getContext('2d');
+  const lblTex = new THREE.CanvasTexture(lblCanvas); lblTex.colorSpace = THREE.SRGBColorSpace; lblTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const lblH = 0.97, lblR = 0.647;
+  const lblGeo = new THREE.CylinderGeometry(lblR, lblR, lblH, 64, 1, true, -LBL_ARC / 2, LBL_ARC);
+  const label = new THREE.Mesh(lblGeo, new THREE.MeshBasicMaterial({ map: lblTex, transparent: true, depthWrite: false, toneMapped: false }));
+  label.position.y = -0.435; label.renderOrder = 2; group.add(label);
+  function drawLabel() {
+    lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.clearRect(0, 0, LBL_W, LBL_H);
+    lctx.fillStyle = '#ffffff'; lctx.textAlign = 'center'; lctx.textBaseline = 'alphabetic';
+    lctx.shadowColor = 'rgba(40,30,10,0.35)'; lctx.shadowBlur = 10; lctx.shadowOffsetY = 1;
+    const ls = (px) => { if ('letterSpacing' in lctx) lctx.letterSpacing = px + 'px'; };
+    const cx = LBL_W / 2 + 15; // letter spacing adds a trailing gap, shift back so the word is centred
+    ls(30); lctx.font = '400 196px "Instrument Serif", Georgia, serif'; lctx.fillText('NILOLU', cx, LBL_H * 0.32);
+    ls(5); lctx.font = '400 92px "Instrument Serif", Georgia, serif'; lctx.fillText('Blue Lily Drop Serum', LBL_W / 2 + 2, LBL_H * 0.72);
+    ls(3); lctx.font = '400 66px "Instrument Serif", Georgia, serif'; lctx.fillText('30 ml', LBL_W / 2 + 1, LBL_H * 0.87);
+    lblTex.needsUpdate = true;
+  }
   mainScene.add(group);
   mainScene.add(new THREE.HemisphereLight(0xf4f8ff, 0x9aa7b5, 1.4));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-3, 3, 4); mainScene.add(key);
@@ -250,7 +271,7 @@ export function startHero(opts) {
     // camera orbit +-3.5 degrees with the pointer
     const ang = (vp.x - 0.5) * THREE.MathUtils.degToRad(7);
     camera.position.x = Math.sin(ang) * camera.position.z * 0.15; camera.lookAt(group.position.x * 0.15, 0, 0);
-    group.rotation.y = ang * 2 + t * 0.00005;
+    group.rotation.y = ang * 2 + 0.14 * Math.sin(t * 0.0004); // sway, so the label stays facing the camera
     camera.updateMatrixWorld(); group.updateMatrixWorld();
     ndc.set(0, 0.05, 0).applyMatrix4(group.matrixWorld).project(camera);
     centre.x = (ndc.x + 1) / 2; centre.y = (1 - ndc.y) / 2;
@@ -281,6 +302,6 @@ export function startHero(opts) {
     if (en.isIntersecting && !running) { running = true; lastFpsT = performance.now(); frames = 0; rafId = requestAnimationFrame(frame); }
     else if (!en.isIntersecting && running) { running = false; cancelAnimationFrame(rafId); }
   }).observe(host);
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { drawWord(); bgTex.needsUpdate = true; go(); });
+  (document.fonts ? Promise.all([document.fonts.load('196px "Instrument Serif"'), document.fonts.load('92px "Instrument Serif"'), document.fonts.ready]).catch(() => {}) : Promise.resolve()).then(() => { drawWord(); drawLabel(); bgTex.needsUpdate = true; go(); });
   return { stats, renderOnce };
 }
