@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ranpol | Sparkling king coconut (concept)</title>
+<meta name="description" content="Concept demo: a Sri Lankan sparkling king coconut drink in four flavours. Flavour slider, a 3D bottle, a scroll film and a build-your-crate order flow.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6B73C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23F6B73C'/%3E%3Cpath d='M16 6c4 4 5 8 0 12-5-4-4-8 0-12z' fill='%2310201C'/%3E%3C/svg%3E">
+<link rel="preload" href="/work/ranpol-king-coconut/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/work/ranpol-king-coconut/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/work/ranpol-king-coconut/styles.css">
+</head>
+<body>
+<a class="skip" href="#crate">Skip to the crate builder</a>
+<div class="banner" role="note">Concept by CeyagMark. Fictional brand, sample prices.</div>
+
+<header class="top">
+  <a class="logo" href="#hero" aria-label="Ranpol home">RANPOL</a>
+  <nav aria-label="Sections">
+    <a href="#hero">Flavours</a>
+    <a href="#inside">What's inside</a>
+    <a href="#crate">Crate</a>
+  </nav>
+  <a class="cratelink" href="#crate" id="crateLink">Crate <b id="crateCount">0</b></a>
+</header>
+
+<main>
+<!-- 1. Flavour hero -->
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Flavours">
+  <div class="stack back" id="stackBack"></div>
+  <canvas id="bottle" aria-hidden="true"></canvas>
+  <img class="bottle-still" id="bottleStill" alt="" width="335" height="640">
+  <div class="stack front" id="stackFront"></div>
+
+  <div class="hero-ui">
+    <div class="hero-copy" aria-live="polite">
+      <p class="eyebrow" id="hEyebrow">Sparkling king coconut</p>
+      <h1 id="hName">Original</h1>
+      <p class="blurb" id="hBlurb"></p>
+      <div class="cta">
+        <a class="btn" id="hOrder" href="#">Order 6 on WhatsApp</a>
+        <a class="btn ghost" href="#crate">Mix your own crate</a>
+      </div>
+    </div>
+    <button class="arrow prev" id="prev" aria-label="Previous flavour"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="arrow next" id="next" aria-label="Next flavour"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="tabs" role="tablist" aria-label="Choose a flavour" id="tabs"></div>
+    <p class="hint">Drag the bottle to turn it</p>
+  </div>
+</section>
+
+<!-- 2. What's inside scroll film -->
+<section class="inside" id="inside" aria-labelledby="insideH">
+  <div class="inside-pin">
+    <div class="film" id="film">
+      <video id="filmVideo" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+      <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+      <div class="film-labels" id="filmLabels"></div>
+      <div class="film-art" id="filmArt" aria-hidden="true"><canvas id="filmArtCv" width="480" height="700"></canvas></div>
+    </div>
+    <div class="inside-head">
+      <p class="eyebrow">Lime and Ginger, taken apart</p>
+      <h2 id="insideH">What's inside</h2>
+      <p class="scrollcue" id="scrollCue">Scroll to crack it open</p>
+    </div>
+    <ul class="facts" id="facts" aria-label="Ingredients, sample values"></ul>
+  </div>
+</section>
+
+<!-- 3. Crate -->
+<section class="crate" id="crate" aria-labelledby="crateH">
+  <div class="crate-head">
+    <p class="eyebrow">Build your crate</p>
+    <h2 id="crateH">Six bottles. Any mix.</h2>
+    <p class="sub">Tap a flavour to add it, or drag it into the crate. Tap a bottle in the crate to take it out.</p>
+  </div>
+  <div class="crate-grid">
+    <ul class="shelf" id="shelf" aria-label="Flavours"></ul>
+    <div class="crate-box">
+      <div class="crate-wood" id="crateBox" role="group" aria-label="Your crate, 6 slots"></div>
+      <div class="crate-total">
+        <div><span class="lbl">Bottles</span><b id="tBottles">0 / 6</b></div>
+        <div><span class="lbl">Total (LKR)</span><b id="tTotal">Rs 0</b></div>
+        <div class="tbtns">
+          <button class="btn ghost" id="fillMix" type="button">Fill with a mix</button>
+          <button class="btn ghost" id="clearCrate" type="button">Clear</button>
+        </div>
+      </div>
+      <a class="btn big" id="waOrder" href="#" aria-disabled="true">Order on WhatsApp</a>
+      <p class="fine">Sample prices. Island-wide delivery. WhatsApp number is a demo number.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p><b>Ranpol</b> is a fictional brand made by CeyagMark as a portfolio concept. Nutrition values and prices are samples. The film and photos were generated with AI.</p>
+  <p>Sell a drink or food product? <a href="/contact">Talk to CeyagMark</a>. More concept builds are in the <a href="/portfolio">portfolio</a>.</p>
+</footer>
+
+<div class="stickybar" id="stickyBar" hidden>
+  <span><b id="sbN">0</b> in crate · <b id="sbT">Rs 0</b></span>
+  <a class="btn" id="sbOrder" href="#">Order on WhatsApp</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/work/ranpol-king-coconut/products.js"></script>
+<script type="module" src="/work/ranpol-king-coconut/app.js"></script>
+</body>
+</html>

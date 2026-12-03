@@ -83,9 +83,14 @@ const nextConfig: NextConfig = {
         source: "/work/nelumpath-residences/:dir(img|fonts)/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, immutable" }],
       },
+      // Ranpol F&B concept: images, film, fonts and the 3D library never change in place.
+      {
+        source: "/work/ranpol-king-coconut/:dir(img|film|fonts|vendor)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, immutable" }],
+      },
       // Concept demos: keep them out of search (the pages also carry a noindex meta).
       {
-        source: "/work/:slug(kora-linen|uppu-kadal|nelumpath-residences)",
+        source: "/work/:slug(kora-linen|uppu-kadal|nelumpath-residences|ranpol-king-coconut)",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
@@ -101,6 +106,7 @@ const nextConfig: NextConfig = {
       { source: "/work/nilolu-skincare", destination: "/work/nilolu-skincare/index.html" },
       { source: "/work/uppu-kadal", destination: "/work/uppu-kadal/index.html" },
       { source: "/work/nelumpath-residences", destination: "/work/nelumpath-residences/index.html" },
+      { source: "/work/ranpol-king-coconut", destination: "/work/ranpol-king-coconut/index.html" },
     ];
   },
   // Ported verbatim from the live .htaccess (SLICE-0-CONTRACTS.md "Redirects to
