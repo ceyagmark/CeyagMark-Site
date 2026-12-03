@@ -1,7 +1,7 @@
 // Ranpol: all content and prices live here. Prices are SAMPLE prices for a concept demo.
 window.RANPOL = {
   brand: "RANPOL",
-  wa: "94770000000", // DEMO number, not real
+  wa: "94703727895", // CeyagMark number
   price: 420, // LKR per 330 ml bottle (sample)
   crateSize: 6,
   flavours: [

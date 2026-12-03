@@ -1,5 +1,5 @@
 // Nilolu (fictional). All prices are samples in LKR. No results or medical claims: texture, scent, routine, ingredients only.
-export const WHATSAPP = '94770000000'; // demo number
+export const WHATSAPP = '94703727895'; // CeyagMark number
 
 export const PRODUCTS = {
   cleanser: { id: 'cleanser', name: 'Rice Water Gel Cleanser', size: '120 ml', price: 3250, img: '/work/nilolu-skincare/img/p-cleanser-labelled.webp',

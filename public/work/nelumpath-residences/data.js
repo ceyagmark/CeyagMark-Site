@@ -46,7 +46,7 @@ window.NELUM = (function () {
     tower: "Nelumpath Residences", developer: "Seyanna Developers", floors: floors, types: types,
     skyFloor: SKY, handover: "Q4 2028 (sample)",
     serviceChargePerSqft: 38, utilitiesEstimate: { A: 21500, B: 28500 },
-    whatsapp: "94770000000"
+    whatsapp: "94703727895"
   };
 })();
 

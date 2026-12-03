@@ -205,7 +205,7 @@ footer{padding:var(--s6) var(--gutter) 6rem;max-width:1400px;margin:auto;color:v
 </main>
 
 <footer>
-  <p><strong>Kora Linen</strong> is an invented label made by CeyagMark for a portfolio demo. The model, the clothes and the prices are made up, pictures are AI-made, and the WhatsApp number is a demo number. No payment is taken.</p>
+  <p><strong>Kora Linen</strong> is an invented label made by CeyagMark for a portfolio demo. The model, the clothes and the prices are made up, pictures are AI-made, and WhatsApp opens a chat with CeyagMark, who built it. No payment is taken.</p>
 </footer>
 
 <button class="bagbtn bagfab" id="bagFab" type="button" aria-haspopup="dialog">Bag <span class="n" id="bagN2">0</span></button>
@@ -222,7 +222,7 @@ footer{padding:var(--s6) var(--gutter) 6rem;max-width:1400px;margin:auto;color:v
   <div id="bagList"></div>
   <div class="total"><span>Total</span><span id="bagTotal">Rs 0</span></div>
   <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
-  <p class="note">This opens WhatsApp with your list written out. No payment is collected here. Demo number, nothing will be delivered.</p>
+  <p class="note">This opens WhatsApp with your list written out. This opens a chat with CeyagMark, the studio that built this concept. Nothing is ordered or paid.</p>
 </div></dialog>
 
 <script src="/work/kora-linen/products.js"></script>
@@ -250,7 +250,7 @@ const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add
 const waUrl = rows => {
   const lines = rows.map((b, i) => { const p = piece(b.id); return `${i + 1}. ${p.name} (size ${b.size}) x${b.q} · ${money(p.price * b.q)}`; });
   const total = rows.reduce((a, b) => a + piece(b.id).price * b.q, 0);
-  const msg = `Hi ${K.brand.name}, I would like to order:\n${lines.join('\n')}\nTotal: ${money(total)}\nMy name and delivery town: `;
+  const msg = `Hi CeyagMark, I tried the ${K.brand.name} demo site. My look:\n${lines.join('\n')}\nTotal: ${money(total)}\nI sell clothing and would like a site like this.\n[WEB-SHOP, Kora Linen demo]`;
   return `https://wa.me/${K.brand.whatsapp}?text=${encodeURIComponent(msg)}`;
 };
 /* ---------- compositor ---------- */

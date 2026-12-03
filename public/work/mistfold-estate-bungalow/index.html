@@ -548,11 +548,12 @@ dialog[open] { display: grid; place-items: center; padding: 16px; overflow-y: au
       <button class="lnk" type="button" id="clearBtn">Clear card</button>
     </div>
     <p class="stat" id="stat" role="status"></p>
+    <p class="stat">This opens a chat with CeyagMark, the studio that built this concept. Nothing is ordered or paid.</p>
     <details><summary>If WhatsApp does not open, copy this message</summary><textarea class="pv" id="pv" readonly></textarea></details>
   </form>
 </dialog>
 
-<noscript><p style="padding:90px 20px 20px;max-width:640px;margin:0 auto">Mistfold is a concept site that needs JavaScript for the day scroll and the reservation card. <a href="https://wa.me/?text=Hello%20Mistfold%2C%20I%20would%20like%20to%20stay.">Send your dates on WhatsApp</a>.</p></noscript>
+<noscript><p style="padding:90px 20px 20px;max-width:640px;margin:0 auto">Mistfold is a concept site that needs JavaScript for the day scroll and the reservation card. <a href="https://wa.me/94703727895?text=Hi%20CeyagMark%2C%20I%20opened%20the%20Mistfold%20demo%20site.%20I%20own%20a%20hotel%20or%20bungalow%20and%20would%20like%20a%20site%20like%20this.%20%5BWEB-STAY%2C%20Mistfold%20demo%5D">Send your dates on WhatsApp</a>.</p></noscript>
 
 <script>
 (() => {
@@ -755,11 +756,11 @@ const dlg = $('#card'), F = { name: $('#fName'), arrive: $('#fArrive'), nights: 
 const leaving = () => addDays(parseYmd(state.arrive), state.nights);
 const message = () => {
   const a = parseYmd(state.arrive), r = ROOMS[state.room - 1], n = state.nights, g = state.guests;
-  return ['Hello Mistfold,', 'I would like to stay.',
+  return ['Hi CeyagMark, I tried the Mistfold demo site.', 'My reservation card:',
     'Arriving ' + human(a) + ', leaving ' + human(leaving()) + ' (' + n + ' night' + (n > 1 ? 's' : '') + '), ' + g + ' guest' + (g > 1 ? 's' : '') + '.',
     r ? 'Window: ' + r.n + ' ' + r.name + '.' : 'Any window is fine.',
     state.name ? 'Name: ' + state.name : '', state.note ? 'Note: ' + state.note : '',
-    'Sent from the Mistfold concept site.'].filter(Boolean).join('\n');
+    'I own a hotel or bungalow and would like a site like this.', '[WEB-STAY, Mistfold demo]'].filter(Boolean).join('\n');
 };
 function paintCard() {
   if (!dlg) return;
@@ -778,7 +779,7 @@ function paintCard() {
   $('#lnNote').classList.toggle('done', !!state.note);
   const m = message();
   $('#pv').value = m;
-  $('#send').href = 'https://wa.me/?text=' + encodeURIComponent(m);
+  $('#send').href = 'https://wa.me/94703727895?text=' + encodeURIComponent(m);
   $('#stat').textContent = canSave ? 'Draft saved on this device.' : 'This browser blocks saving, so keep this card open until you send.';
 }
 function openCard(src) {

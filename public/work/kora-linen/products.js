@@ -1,7 +1,7 @@
 /* Kora Linen: swappable data file. Change brand + products here, nothing else needs to move.
    index 0 of each slot is the piece worn in base.webp. Prices in LKR. */
 window.KORA = {
-  brand: { name: "Kora Linen", line: "Everyday tropical tailoring, Colombo", whatsapp: "94770000000", currency: "Rs" },
+  brand: { name: "Kora Linen", line: "Everyday tropical tailoring, Colombo", whatsapp: "94703727895", currency: "Rs" },
   slots: [
     { id: "top", label: "Top", sizes: ["XS", "S", "M", "L", "XL"], items: [
       { id: "t1", name: "Sage linen shirt", colour: "sage", price: 8900, flat: "/work/kora-linen/img/flat-t1.webp", layer: null },

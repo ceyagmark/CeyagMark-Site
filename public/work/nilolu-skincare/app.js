@@ -136,13 +136,15 @@ window.__startHero = startHero;
     out.innerHTML = html;
     const set = [...new Set([...r.am, ...r.pm])]; const sum = set.reduce((s, id) => s + PRODUCTS[id].price, 0);
     total.textContent = lkr(sum);
-    const lines = ['Hello Nilolu, I would like to order this routine:'];
+    const lines = ['Hi CeyagMark, I tried the Nilolu demo site. My routine:'];
     const label = { oily: 'oily', dry: 'dry', both: 'both oily and dry' }[a.skin];
     lines.push(`(Skin feels ${label}${a.sensitive === 'yes' ? ', sensitive' : ''})`);
     if (r.am.length) lines.push('Morning: ' + r.am.map((id, i) => `${i + 1}. ${PRODUCTS[id].name}`).join(', '));
     if (r.pm.length) lines.push('Night: ' + r.pm.map((id, i) => `${i + 1}. ${PRODUCTS[id].name}`).join(', '));
     lines.push('Bottles: ' + set.map(id => `${PRODUCTS[id].name} ${PRODUCTS[id].size}`).join('; '));
     lines.push(`Total: ${lkr(sum)}`);
+    lines.push('I run a beauty or skincare brand and would like a site like this.');
+    lines.push('[WEB-BEAUTY, Nilolu demo]');
     wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
     wa.setAttribute('aria-label', `Order on WhatsApp, this routine, total ${lkr(sum)}`);
   }

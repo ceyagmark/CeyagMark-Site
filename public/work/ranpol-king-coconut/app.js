@@ -139,7 +139,7 @@ async function initBottle() {
 function waLink(items) { // items: [[flavourIdx, qty], ...]
   const parts = items.filter(([, q]) => q > 0).map(([i, q]) => `${q} x ${FL[i].name}`);
   const n = items.reduce((a, [, q]) => a + q, 0);
-  const msg = `Hi Ranpol! I'd like to order: ${parts.join(", ")} (${n} bottles, ${fmt(n * R.price)}). Delivery name and address: `;
+  const msg = `Hi CeyagMark, I tried the Ranpol demo site. My crate: ${parts.join(", ")} (${n} bottles, ${fmt(n * R.price)}).\nI sell food or drinks and would like a site like this.\n[WEB-DRINK, Ranpol demo]`;
   return `https://wa.me/${R.wa}?text=${encodeURIComponent(msg)}`;
 }
 

@@ -329,7 +329,7 @@
     if (!name || !bDay.value || bDay.value < bDay.min) { err.textContent = !name ? "Please add your name." : "Please pick a day from tomorrow on."; (!name ? $("#bName") : bDay).focus(); return; }
     err.textContent = "";
     var unit = bUnit.value === "any" ? "any available home" : "home " + bUnit.value;
-    var msg = "Hello, I would like to view " + unit + " at Nelumpath Residences on " + bDay.value + " (" + time + "). Name: " + name + ".";
+    var msg = "Hi CeyagMark, I tried the Nelumpath Residences demo site. I would like to view " + unit + " on " + bDay.value + " (" + time + "). Name: " + name + ".\nI sell or develop property and would like a site like this.\n[WEB-HOME, Nelumpath demo]";
     var url = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(msg);
     if (window.__navigate) window.__navigate(url); else location.href = url; // hook used by tests only
   });

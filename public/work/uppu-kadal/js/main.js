@@ -213,8 +213,8 @@
   function setSendLink() {
     var d = new Date(dateIn.value + 'T12:00:00');
     var ds = isNaN(d) ? dateIn.value : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-    var msg = 'Hi Uppu Kadal (demo), table for ' + $('#bPeople').value + ' on ' + ds + ' at ' + $('#bTime').value + '.' + ($('#bNote').value ? ' Note: ' + $('#bNote').value : '');
-    send.href = 'https://wa.me/94710000000?text=' + encodeURIComponent(msg);
+    var msg = 'Hi CeyagMark, I tried the Uppu Kadal demo site.\nMy booking: table for ' + $('#bPeople').value + ' on ' + ds + ' at ' + $('#bTime').value + '.' + ($('#bNote').value ? ' Note: ' + $('#bNote').value : '') + '\nI run a restaurant and would like a site like this.\n[WEB-FOOD, Uppu Kadal demo]';
+    send.href = 'https://wa.me/94703727895?text=' + encodeURIComponent(msg);
   }
   ['bDate', 'bTime', 'bPeople', 'bNote'].forEach(function (id) { $('#' + id).addEventListener('input', setSendLink); $('#' + id).addEventListener('change', setSendLink); });
   next.addEventListener('click', function () { if (si === 0 && !dateIn.value) { dateIn.focus(); return; } si = Math.min(steps.length - 1, si + 1); showStep(); });
