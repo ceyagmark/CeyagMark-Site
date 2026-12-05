@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CaseCardData } from "./cases-data";
 
@@ -34,6 +35,16 @@ export function CaseCard({ c }: { c: CaseCardData }) {
       className={`case-card glow-hover reveal${isOutcome ? " is-outcome" : ""}${isProgress ? " is-progress" : ""}${c.kind === "outcome-lead" ? " span-2" : ""}`}
       data-tags={c.tags.join("|")}
     >
+      <div className="case-media">
+        <Image
+          src={`/portfolio/${c.slug}.webp`}
+          alt={c.liveUrl ? `Screenshot of the ${c.client} website` : `${c.client}: ${c.metrics?.[0]?.v ?? c.kind}`}
+          width={1200}
+          height={630}
+          sizes="(min-width: 780px) 50vw, 100vw"
+          priority={c.kind === "outcome-lead"}
+        />
+      </div>
       <div className="case-top">
         <span className="case-kind">{kindLabel}</span>
         {c.kind === "outcome-lead" && c.industry && <span className="case-industry">{c.industry}</span>}
